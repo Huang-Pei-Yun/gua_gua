@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUA GUA | ISSUE NO. 01 — The Plush Couture Issue</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Bodoni Moda, Playfair Display, Inter, Noto Serif TC, Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        masthead: ['"Bodoni Moda"', '"Playfair Display"', 'serif'],
+                        serifEditorial: ['"Playfair Display"', '"Noto Serif TC"', 'serif'],
+                        sansEditorial: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        vogueBlack: '#0A0A0A',
+                        vogueGray: '#E5E5E5',
+                        vogueMuted: '#666666',
+                        miffyDark: '#121110',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Sharp Editorial Print Aesthetics (0px border-radius) */
+        *, *::before, *::after {
+            border-radius: 0px !important;
+        }
+        html {
+            scroll-behavior: smooth;
+            background-color: #FFFFFF;
+            color: #0A0A0A;
+        }
+
+        /* Minimalist Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFFFF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0A0A0A;
+        }
+
+        /* Image Hover Zoom */
+        .editorial-img-wrap {
+            overflow: hidden;
+            position: relative;
+            background-color: #F5F5F5;
+        }
+        .editorial-img-wrap img {
+            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .editorial-img-wrap:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Nav Underline Reveal */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background-color: #0A0A0A;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Accordion Transition */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .accordion-item.open .accordion-content {
+            max-height: 360px;
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(45deg);
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sansEditorial antialiased selection:bg-vogueBlack selection:text-white">
+
+    <!-- 1. MASTHEAD & HEADER -->
+    <header class="w-full bg-white border-b border-vogueGray">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-6 pb-4 text-center">
+            <div class="flex items-center justify-between text-[10px] sm:text-xs tracking-[0.22em] uppercase text-vogueMuted mb-2">
+                <span>VOL. 01</span>
+                <span class="hidden sm:inline">THE PLUSH COUTURE ISSUE</span>
+                <span>DECEMBER 2026</span>
+            </div>
+            <!-- Giant Centered Vogue-style Serif Masthead -->
+            <h1 class="font-masthead font-bold tracking-[-0.04em] leading-[0.85] text-[clamp(3.6rem,13vw,11rem)] text-vogueBlack select-none py-2">
+                GUA GUA
+            </h1>
+            <p class="text-[10px] sm:text-xs tracking-[0.35em] uppercase text-vogueBlack mt-2 font-medium">
+                ISSUE NO. 01 · DECEMBER 2026 · TAIWAN
+            </p>
+        </div>
+    </header>
+
+    <!-- Sticky Minimal Horizontal Navigation -->
+    <nav class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-sm border-b border-vogueGray">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-12 flex items-center justify-between">
+            <a href="#cover" class="font-masthead font-bold text-lg tracking-tight hidden sm:block">G.G</a>
+            <div class="flex items-center justify-center sm:justify-end gap-5 sm:gap-9 w-full sm:w-auto text-[10px] sm:text-xs tracking-[0.2em] uppercase font-medium overflow-x-auto">
+                <a href="#cover" class="nav-link whitespace-nowrap py-1">COVER</a>
+                <a href="#couture" class="nav-link whitespace-nowrap py-1">COUTURE</a>
+                <a href="#lookbook" class="nav-link whitespace-nowrap py-1">LOOKBOOK</a>
+                <a href="#miffy" class="nav-link whitespace-nowrap py-1">MIFFY</a>
+                <a href="#questions" class="nav-link whitespace-nowrap py-1">Q&amp;A</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- 2. THE COVER STORY (封面故事) -->
+        <section id="cover" class="max-w-[1440px] mx-auto border-b border-vogueGray">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Left Image: Crosswalk Street Style -->
+                <div class="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-vogueGray">
+                    <div class="editorial-img-wrap aspect-[4/5] w-full">
+                        <img src='1000044158.jpg' alt='Gua Gua Cover Story - 斑馬線黑風衣墨鏡街拍' class='w-full h-full object-cover'>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Text -->
+                <div class="lg:col-span-5 p-8 sm:p-12 lg:p-16 flex flex-col justify-between bg-white">
+                    <div class="reveal">
+                        <p class="text-[11px] tracking-[0.25em] uppercase text-vogueMuted mb-6">
+                            THE COVER STORY · 封面故事
+                        </p>
+                        <h2 class="font-serifEditorial text-3xl sm:text-5xl font-bold leading-[1.12] tracking-tight text-vogueBlack mb-6">
+                            Unapologetically Guagua
+                        </h2>
+                        <h3 class="font-serifEditorial text-xl sm:text-2xl font-normal leading-snug text-vogueBlack/90 mb-8">
+                            在自己的時區裡，重新定義街頭與慵懶美學
+                        </h3>
+                        <p class="text-sm sm:text-[15px] leading-[1.9] text-vogueMuted mb-6">
+                            黑色窄框墨鏡、隨步伐揚起的長版黑色風衣，以及那抹辨識度極高的藍色絨毛——當呱呱踩著俐落短靴橫越斑馬線的那一刻，整個城市都成了他的伸展台。
+                        </p>
+                        <p class="text-sm sm:text-[15px] leading-[1.9] text-vogueMuted">
+                            他從不迎合他人的步調。無論是在喧囂的十字路口展現冷冽氣場，還是回到純白被窩裡徹底放空，呱呱用最純粹的姿態告訴我們：<span class="text-vogueBlack font-medium">真正的奢華，是擁有隨時隨地做自己的從容。</span>
+                        </p>
+                    </div>
+
+                    <div class="mt-12 pt-6 border-t border-vogueGray flex items-center justify-between text-[11px] tracking-[0.15em] uppercase">
+                        <div>
+                            <span class="text-vogueMuted block">PHOTOGRAPHY &amp; STYLING</span>
+                            <span class="text-vogueBlack font-medium">GUA GUA ARCHIVE</span>
+                        </div>
+                        <a href="#couture" class="border border-vogueBlack px-5 py-2.5 text-[10px] tracking-[0.2em] hover:bg-vogueBlack hover:text-white transition-colors">
+                            閱讀專題 →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. HAUTE COUTURE & SCENT (工藝與香氛專題) -->
+        <section id="couture" class="max-w-[1440px] mx-auto px-4 sm:px-8 py-20 sm:py-28 border-b border-vogueGray">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16 pb-6 border-b border-vogueBlack">
+                <div>
+                    <p class="text-[10px] tracking-[0.3em] uppercase text-vogueMuted mb-2">FEATURE · 工藝與香氛專題</p>
+                    <h2 class="font-masthead text-4xl sm:text-6xl font-bold tracking-tight">Haute Couture &amp; Scent</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-vogueMuted mt-3 sm:mt-0 tracking-wide">
+                    從頂級手工刺繡廓形，到晨間的經典香調儀式。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
+                <!-- Left: Embroidered Haute Couture Edition -->
+                <article class="reveal">
+                    <div class="editorial-img-wrap aspect-[3/4] w-full mb-5">
+                        <img src='1000034356.png' alt='Gua Gua Studies No. 1 刺繡高訂版' class='w-full h-full object-cover'>
+                    </div>
+                    <p class="text-[10px] tracking-[0.25em] uppercase text-vogueMuted mb-2">COUTURE · 頂級工藝</p>
+                    <h3 class="font-serifEditorial text-xl sm:text-2xl font-semibold mb-3">
+                        Gua Gua Studies No. 1 — 頂級刺繡工藝與羽毛廓形的極致對話
+                    </h3>
+                    <p class="text-sm leading-[1.8] text-vogueMuted">
+                        當經典的藍白絨毛輪廓被解構重組，換上繁複細膩的法式刺繡、立體羽片貼布與淡粉色串珠雙腳，呱呱化身為一座可收藏的軟雕塑藝術品。每一針每一線都在致敬高級訂製服工坊對完美比例的偏執。
+                    </p>
+                </article>
+
+                <!-- Right: Morning Ritual Chanel N°5 -->
+                <article class="reveal md:mt-16">
+                    <div class="editorial-img-wrap aspect-[4/3] md:aspect-[3/4] w-full mb-5">
+                        <img src='1000044156.jpg' alt='Morning Ritual: Chanel N°5 與呱呱' class='w-full h-full object-cover'>
+                    </div>
+                    <p class="text-[10px] tracking-[0.25em] uppercase text-vogueMuted mb-2">FRAGRANCE · 香氛哲學</p>
+                    <h3 class="font-serifEditorial text-xl sm:text-2xl font-semibold mb-3">
+                        Morning Ritual: Chanel N°5 — 經典香調與藍色絨毛的晨間儀式
+                    </h3>
+                    <p class="text-sm leading-[1.8] text-vogueMuted">
+                        純白極簡的飾品托盤、一塊溫潤的黑石、透明晶瑩的 N°5 香水瓶，以及安靜端坐在一旁的呱呱。不需要過度張揚，香氣是看不見的絨毛外衣，為每一個清醒的早晨定下優雅而沉靜的基調。
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. THE LOOKBOOK (日常寫真畫廊) -->
+        <section id="lookbook" class="max-w-[1440px] mx-auto px-4 sm:px-8 py-20 sm:py-28 border-b border-vogueGray">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16 pb-6 border-b border-vogueBlack">
+                <div>
+                    <p class="text-[10px] tracking-[0.3em] uppercase text-vogueMuted mb-2">ARCHIVE · 日常寫真畫廊</p>
+                    <h2 class="font-masthead text-4xl sm:text-6xl font-bold tracking-tight">The Lookbook</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-vogueMuted mt-3 sm:mt-0 tracking-wide">
+                    點擊任一照片可開啟全螢幕黑色燈箱並瀏覽編輯評論。
+                </p>
+            </div>
+
+            <!-- Staggered High-Contrast Grid (5 Photos) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8">
+                
+                <!-- Look 01: 裹毛巾躺枕頭 ('1000044155.jpg') -->
+                <div class="lg:col-span-4 reveal">
+                    <div class="editorial-img-wrap aspect-[3/4] cursor-pointer"
+                         onclick="openLightbox('1000044155.jpg', 'LOOK 01 · MORNING BEDHEAD', '晨光與毛巾裡的剛醒瞬間', '不需要任何濾鏡與修圖，剛從米色毛巾被裡探出頭的呆萌眼神，就是呱呱最迷人的素顏大片。')">
+                        <img src='1000044155.jpg' alt='呱呱裹毛巾躺枕頭'>
+                    </div>
+                    <div class="mt-3 flex justify-between items-baseline">
+                        <h4 class="font-serifEditorial text-base font-medium">晨光與毛巾裡的剛醒瞬間</h4>
+                        <span class="text-[10px] tracking-[0.2em] uppercase text-vogueMuted">LOOK 01</span>
+                    </div>
+                </div>
+
+                <!-- Look 02: 咖啡廳桌上 ('1000043229.jpg') -->
+                <div class="lg:col-span-4 reveal lg:mt-12">
+                    <div class="editorial-img-wrap aspect-[3/4] cursor-pointer"
+                         onclick="openLightbox('1000043229.jpg', 'LOOK 02 · CAFÉ DIARY', '午後咖啡廳的靈感筆記', '深色木質桌面、冰飲吸管與帆布筆袋，呱呱以最標準的端坐姿態，示範如何在咖啡館裡度過一個高效又迷人的下午。')">
+                        <img src='1000043229.jpg' alt='呱呱在咖啡廳桌上'>
+                    </div>
+                    <div class="mt-3 flex justify-between items-baseline">
+                        <h4 class="font-serifEditorial text-base font-medium">午後咖啡廳的靈感筆記</h4>
+                        <span class="text-[10px] tracking-[0.2em] uppercase text-vogueMuted">LOOK 02</span>
+                    </div>
+                </div>
+
+                <!-- Look 03: 花瓣棉被捲 ('1000035438.png') -->
+                <div class="lg:col-span-4 reveal">
+                    <div class="editorial-img-wrap aspect-[3/4] cursor-pointer"
+                         onclick="openLightbox('1000035438.png', 'LOOK 03 · SPRING REVERIE', '奶油色被褥與落櫻的詩意', '散落在純白床單上的粉色櫻花瓣，襯托著被奶油色棉被溫柔包裹的呱呱。這是一場關於柔軟、光影與春季美學的夢幻演繹。')">
+                        <img src='1000035438.jpg' alt='呱呱花瓣棉被捲'>
+                    </div>
+                    <div class="mt-3 flex justify-between items-baseline">
+                        <h4 class="font-serifEditorial text-base font-medium">奶油色被褥與落櫻的詩意</h4>
+                        <span class="text-[10px] tracking-[0.2em] uppercase text-vogueMuted">LOOK 03</span>
+                    </div>
+                </div>
+
+                <!-- Look 04: 灰牆長椅仰躺 ('1000039698.jpg') -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="editorial-img-wrap aspect-[4/3] cursor-pointer"
+                         onclick="openLightbox('1000039698.jpg', 'LOOK 04 · OFF-DUTY ATTITUDE', '極簡灰牆下的徹底放空', '拒絕過度用力，是最進階的時尚態度。仰躺在藕灰色長凳上，連粉色腳掌都散發著「請勿打擾」的高冷氣息。')">
+                        <img src='1000039698.jpg' alt='呱呱灰牆長椅仰躺'>
+                    </div>
+                    <div class="mt-3 flex justify-between items-baseline">
+                        <h4 class="font-serifEditorial text-base font-medium">極簡灰牆下的徹底放空</h4>
+                        <span class="text-[10px] tracking-[0.2em] uppercase text-vogueMuted">LOOK 04</span>
+                    </div>
+                </div>
+
+                <!-- Look 05: 條紋衣服旁邊 ('1000039697.jpg') -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="editorial-img-wrap aspect-[4/3] cursor-pointer"
+                         onclick="openLightbox('1000039697.jpg', 'LOOK 05 · TEXTURE PLAY', '海軍條紋與藍白絨毛的對比', '經典的海軍藍直條紋織物，襯托著呱呱澎潤的絨毛線條。在日常陪伴的縫隙裡，總能捕捉到最自然不造作的時尚構圖。')">
+                        <img src='1000039697.jpg' alt='呱呱在條紋衣服旁邊'>
+                    </div>
+                    <div class="mt-3 flex justify-between items-baseline">
+                        <h4 class="font-serifEditorial text-base font-medium">海軍條紋與藍白絨毛的對比</h4>
+                        <span class="text-[10px] tracking-[0.2em] uppercase text-vogueMuted">LOOK 05</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. FEATURED FRIEND: MIFFY (特別企劃) -->
+        <section id="miffy" class="w-full bg-miffyDark text-white py-20 sm:py-28">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    
+                    <!-- Left Copy -->
+                    <div class="lg:col-span-5 reveal order-2 lg:order-1">
+                        <p class="text-[10px] tracking-[0.3em] uppercase text-white/60 mb-4">
+                            FEATURED FRIEND · 特別企劃
+                        </p>
+                        <h2 class="font-masthead text-4xl sm:text-6xl font-bold leading-[1.05] tracking-tight mb-4">
+                            FRIENDS IN FOCUS:<br>
+                            <span class="italic font-normal text-[#D9A78B]">Miffy</span>
+                        </h2>
+                        <h3 class="font-serifEditorial text-xl sm:text-2xl text-white/90 mb-8">
+                            午後咖啡廳與慢讀哲學
+                        </h3>
+                        <p class="text-sm sm:text-[15px] leading-[1.9] text-white/75 mb-6">
+                            當鏡頭轉向呱呱最默契的摯友 Miffy，節奏瞬間變得溫潤而緩慢。一身焦糖棕色泰迪絨毛，隨性地仰躺在溫暖的咖啡廳木桌上，身旁攤開著一本讀了一半的譯作——這就是屬於 Miffy 的「Quiet Luxury」。
+                        </p>
+                        <p class="text-sm sm:text-[15px] leading-[1.9] text-white/75 mb-8">
+                            如果說呱呱代表著街頭與俐落的先鋒態度，那麼 Miffy 就是那個在喧囂之中，提醒大家停下腳步、翻開書頁、好好呼吸的靈魂伴侶。
+                        </p>
+                        <div class="border-t border-white/20 pt-6 flex items-center gap-8 text-[10px] tracking-[0.2em] uppercase text-white/60">
+                            <div>
+                                <span class="block text-white font-medium mb-1">LOCATION</span>
+                                <span>CORNER CAFÉ</span>
+                            </div>
+                            <div>
+                                <span class="block text-white font-medium mb-1">CURRENTLY READING</span>
+                                <span>PHILOSOPHY &amp; ESSAYS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Miffy Photo ('1000027386.jpg') -->
+                    <div class="lg:col-span-7 reveal order-1 lg:order-2">
+                        <div class="editorial-img-wrap aspect-square sm:aspect-[4/3] w-full bg-[#241E1A]">
+                            <img src='1000027386.jpg' alt='特別嘉賓好友 Miffy 在咖啡廳看書躺平' class='w-full h-full object-cover'>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 73 QUESTIONS WITH GUAGUA (互動式手風琴 + 去背呱呱點綴) -->
+        <section id="questions" class="max-w-[1280px] mx-auto px-4 sm:px-8 py-20 sm:py-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                
+                <!-- Left: Accordion Questions -->
+                <div class="lg:col-span-8">
+                    <div class="mb-12 reveal">
+                        <p class="text-[10px] tracking-[0.3em] uppercase text-vogueMuted mb-3">INTERVIEW · 經典快問快答</p>
+                        <h2 class="font-masthead text-4xl sm:text-6xl font-bold tracking-tight mb-4">73 Questions</h2>
+                        <p class="text-sm text-vogueMuted tracking-wide">精選關於呱呱與 Miffy 的高冷幽默訪談，點擊問題展開回答。</p>
+                    </div>
+
+                    <div class="border-t border-vogueBlack divide-y divide-vogueGray" id="qa-accordion">
+                        <!-- Q1 -->
+                        <div class="accordion-item open">
+                            <button class="w-full py-6 flex items-center justify-between text-left gap-4 group" onclick="toggleAccordion(this)">
+                                <div class="flex items-baseline gap-4 sm:gap-6">
+                                    <span class="font-masthead text-lg text-vogueMuted">01</span>
+                                    <span class="font-serifEditorial text-lg sm:text-xl font-medium group-hover:opacity-70 transition-opacity">你的個人穿搭必備單品是什麼？</span>
+                                </div>
+                                <span class="accordion-icon text-2xl font-light text-vogueBlack shrink-0">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="pb-6 pl-9 sm:pl-12 text-sm sm:text-[15px] leading-[1.8] text-vogueMuted">
+                                    <strong class="text-vogueBlack">呱呱：</strong>絕對是那件能讓我在斑馬線上氣場全開的「黑色長版風衣」和窄框墨鏡。至於平常在家，什麼都不穿（展現最真實的藍白絨毛）就是最棒的高訂。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div class="accordion-item">
+                            <button class="w-full py-6 flex items-center justify-between text-left gap-4 group" onclick="toggleAccordion(this)">
+                                <div class="flex items-baseline gap-4 sm:gap-6">
+                                    <span class="font-masthead text-lg text-vogueMuted">02</span>
+                                    <span class="font-serifEditorial text-lg sm:text-xl font-medium group-hover:opacity-70 transition-opacity">最理想的午睡地點是哪裡？</span>
+                                </div>
+                                <span class="accordion-icon text-2xl font-light text-vogueBlack shrink-0">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="pb-6 pl-9 sm:pl-12 text-sm sm:text-[15px] leading-[1.8] text-vogueMuted">
+                                    <strong class="text-vogueBlack">呱呱：</strong>只要有鋪著奶油色棉被的軟床，我可以在三秒內進入深度睡眠。如果身邊還有幾片櫻花瓣，那就是五星級規格。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Q3 -->
+                        <div class="accordion-item">
+                            <button class="w-full py-6 flex items-center justify-between text-left gap-4 group" onclick="toggleAccordion(this)">
+                                <div class="flex items-baseline gap-4 sm:gap-6">
+                                    <span class="font-masthead text-lg text-vogueMuted">03</span>
+                                    <span class="font-serifEditorial text-lg sm:text-xl font-medium group-hover:opacity-70 transition-opacity">出門前一定會做的保養或香氛儀式？</span>
+                                </div>
+                                <span class="accordion-icon text-2xl font-light text-vogueBlack shrink-0">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="pb-6 pl-9 sm:pl-12 text-sm sm:text-[15px] leading-[1.8] text-vogueMuted">
+                                    <strong class="text-vogueBlack">呱呱：</strong>我會在白色飾品盤旁的 CHANEL N°5 面前靜坐三分鐘，讓經典的乙醛花香分子自然沾染在我的藍色羽毛上，低調但無法忽視。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Q4 -->
+                        <div class="accordion-item">
+                            <button class="w-full py-6 flex items-center justify-between text-left gap-4 group" onclick="toggleAccordion(this)">
+                                <div class="flex items-baseline gap-4 sm:gap-6">
+                                    <span class="font-masthead text-lg text-vogueMuted">04</span>
+                                    <span class="font-serifEditorial text-lg sm:text-xl font-medium group-hover:opacity-70 transition-opacity">Miffy 在咖啡館看書時最容易睡著嗎？</span>
+                                </div>
+                                <span class="accordion-icon text-2xl font-light text-vogueBlack shrink-0">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="pb-6 pl-9 sm:pl-12 text-sm sm:text-[15px] leading-[1.8] text-vogueMuted">
+                                    <strong class="text-vogueBlack">呱呱：</strong>他堅持那不叫睡著，叫做「與文字進行深層的潛意識對話」。尤其是仰躺在暖色木桌上的時候，他說吸收效率最高。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Q5 -->
+                        <div class="accordion-item">
+                            <button class="w-full py-6 flex items-center justify-between text-left gap-4 group" onclick="toggleAccordion(this)">
+                                <div class="flex items-baseline gap-4 sm:gap-6">
+                                    <span class="font-masthead text-lg text-vogueMuted">05</span>
+                                    <span class="font-serifEditorial text-lg sm:text-xl font-medium group-hover:opacity-70 transition-opacity">對於「Gua Gua Studies No. 1」刺繡高訂版的感想？</span>
+                                </div>
+                                <span class="accordion-icon text-2xl font-light text-vogueBlack shrink-0">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="pb-6 pl-9 sm:pl-12 text-sm sm:text-[15px] leading-[1.8] text-vogueMuted">
+                                    <strong class="text-vogueBlack">呱呱：</strong>說實話，有點太華麗了，連我自己的腳蹼上都有珍珠刺繡。但既然是創刊號，偶爾展現一下「博物館級」的身段也是應該的。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Cutout Gua Gua Accent ('1000044154.png') -->
+                <div class="lg:col-span-4 flex flex-col items-center justify-center lg:sticky lg:top-24 reveal">
+                    <div class="w-full max-w-[300px] border border-vogueGray p-6 bg-[#FAFAFA] text-center">
+                        <p class="text-[9px] tracking-[0.3em] uppercase text-vogueMuted mb-4">EDITOR-IN-CHIEF</p>
+                        <img src='1000044154.jpg' alt='去背版呱呱主視覺' class='w-full h-auto object-contain mx-auto mb-4'>
+                        <p class="font-masthead italic text-2xl text-vogueBlack">Gua Gua</p>
+                        <p class="text-[10px] tracking-[0.2em] uppercase text-vogueMuted mt-1">ICON · MUSE · NAP EXPERT</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. FOOTER -->
+    <footer class="w-full bg-vogueBlack text-white py-12 border-t border-white/10">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+            <div>
+                <span class="font-masthead text-2xl font-bold tracking-tight">GUA GUA</span>
+            </div>
+            <div class="text-[10px] sm:text-[11px] tracking-[0.25em] uppercase text-white/60">
+                ISSUE NO. 01 · DECEMBER 2026 · ALL RIGHTS RESERVED
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL (全螢幕黑色燈箱) -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 flex items-center justify-center p-4 sm:p-8" onclick="closeLightbox()">
+        <div class="relative w-full max-w-4xl bg-vogueBlack text-white border border-white/20 grid grid-cols-1 md:grid-cols-12 overflow-hidden" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute top-3 right-3 z-10 w-9 h-9 bg-white text-vogueBlack flex items-center justify-center text-xl hover:bg-vogueGray transition-colors" aria-label="關閉">
+                ×
+            </button>
+            <div class="md:col-span-7 bg-black flex items-center justify-center min-h-[280px] max-h-[75vh]">
+                <img id="lightbox-img" src='' alt='Lookbook Full View' class='w-full h-full object-contain'>
+            </div>
+            <div class="md:col-span-5 p-8 sm:p-10 flex flex-col justify-center border-t md:border-t-0 md:border-l border-white/15">
+                <p id="lightbox-tag" class="text-[10px] tracking-[0.25em] uppercase text-white/60 mb-3">LOOK 01</p>
+                <h3 id="lightbox-title" class="font-serifEditorial text-2xl font-bold mb-4 text-white">Title</h3>
+                <p id="lightbox-desc" class="text-sm leading-[1.85] text-white/75 mb-8">Description</p>
+                <button onclick="closeLightbox()" class="self-start border border-white/40 px-5 py-2.5 text-[10px] tracking-[0.2em] uppercase hover:bg-white hover:text-vogueBlack transition-colors">
+                    關閉預覽
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+        revealElements.forEach(el => observer.observe(el));
+
+        // Lightbox Logic
+        function openLightbox(imgSrc, tag, title, desc) {
+            const lightbox = document.getElementById('lightbox');
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox-tag').textContent = tag;
+            document.getElementById('lightbox-title').textContent = title;
+            document.getElementById('lightbox-desc').textContent = desc;
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Accordion Toggle for 73 Questions
+        function toggleAccordion(btn) {
+            const item = btn.parentElement;
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.accordion-item').forEach(el => {
+                el.classList.remove('open');
+            });
+            if (!isOpen) {
+                item.classList.add('open');
+            }
+        }
+    </script>
+</body>
+</html>
